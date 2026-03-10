@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anmol Balmandir | Unified Premium Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Bubblegum+Sans&family=Tirop+Devanagari+Hindi&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --p-pink: #FFD1DC; --p-purple: #E0BBE4; --p-blue: #BDE0FE; --p-gold: #FFD700;
+            --text-dark: #2D3436; --glass: rgba(255, 255, 255, 0.4);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            font-family: 'Comfortaa', cursive; overflow: hidden;
+            background-color: #fff; color: var(--text-dark);
+        }
+
+        /* --- DYNAMIC LIQUID BACKGROUND --- */
+        #magic-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #FFD1DC, #E0BBE4, #BDE0FE, #FFFFEE);
+            background-size: 400% 400%;
+            animation: liquidFlow 15s ease infinite;
+        }
+        @keyframes liquidFlow { 0% {background-position: 0% 50%} 50% {background-position: 100% 50%} 100% {background-position: 0% 50%} }
+
+        /* --- UNIFIED CENTRAL HEADER (ANTI-PIRACY) --- */
+        .brand-header {
+            position: fixed; top: 0; width: 100%; z-index: 10000;
+            background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(15px);
+            padding: 15px; border-bottom: 4px solid var(--p-gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .school-name { font-family: 'Bubblegum Sans', cursive; color: #FF6B6B; font-size: 2.2rem; margin: 0; }
+        .motto-hindi { font-family: 'Tirop Devanagari Hindi', serif; font-size: 1.4rem; color: #6C5CE7; margin: 5px 0 0; font-weight: bold; }
+
+        /* --- THE UNIFIED CENTRAL CONTROLS --- */
+        .header-controls {
+            display: flex; justify-content: center; gap: 15px; margin-top: 15px; width: 100%; max-width: 500px;
+        }
+        .btn-nav-central {
+            padding: 10px 20px; border-radius: 20px; border: 2px solid #fff;
+            background: rgba(255, 255, 255, 0.5); color: #fff;
+            font-family: 'Bubblegum Sans'; font-size: 1.1rem; cursor: pointer;
+            backdrop-filter: blur(5px); box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .btn-nav-central:hover { background: #fff; color: #6C5CE7; transform: translateY(-2px); }
+
+        #central-back { border-color: #6C5CE7; color: #6C5CE7; display: none; }
+        #central-call { border-color: #FF9F43; color: white; background: #FF9F43; box-shadow: 0 5px 15px rgba(255, 159, 67, 0.4); display: none; }
+        #central-call:hover { background: #FF9F43; color: white; transform: translateY(-2px) scale(1.03); }
+
+        /* --- ENGINE: DIRECT DISPLAY (GLITCH-FREE) --- */
+        .screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: none; /* PHYSICALLY REMOVE FROM RENDER */
+            flex-direction: column; align-items: center; justify-content: flex-start;
+            padding: 230px 20px 60px; /* Space for large header */
+            overflow-y: auto;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* FORCE START: Screen 1 is default visible by CSS */
+        #screen-1 { display: flex; z-index: 100; }
+
+        /* Active State */
+        .active-now { display: flex !important; z-index: 500 !important; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- PREMIUM LIQUID GLASS CARDS --- */
+        .card {
+            background: var(--glass); border-radius: 40px; padding: 35px;
+            width: 100%; max-width: 900px; margin: 20px auto;
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 15px 35px rgba(108, 92, 231, 0.1); backdrop-filter: blur(20px);
+            text-align: left; line-height: 1.8; color: #333;
+            transform: translateZ(0); /* Hack for better blur performance on mobile */
+        }
+
+        .btn-magic {
+            padding: 18px 45px; border-radius: 50px; border: 4px solid #fff;
+            background: linear-gradient(45deg, #FF6B6B, #FF9F43); color: white;
+            font-family: 'Bubblegum Sans'; font-size: 1.5rem; cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3); transition: 0.3s;
+        }
+        .btn-magic:hover { transform: scale(1.05); filter: hue-rotate(15deg); }
+
+        input, select { width: 100%; padding: 15px; margin: 10px 0; border-radius: 20px; border: 2px solid rgba(255,255,255,0.8); background: rgba(255,255,255,0.4); }
+        .social-logo { width: 90px; height: 90px; margin: 15px; transition: 0.4s; }
+        .social-logo:hover { transform: scale(1.1) rotate(5deg); }
+
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+    </style>
+</head>
+<body>
+
+    <div id="magic-bg"></div>
+
+    <div class="brand-header">
+        <h1 class="school-name">ANMOL BALMANDIR</h1>
+        <p class="motto-hindi">|| विद्या विनयेन शोभते ||</p>
+        <div class="header-controls">
+            <button class="btn-nav-central" id="central-back" onclick="goBack()">⇠ Back</button>
+            <button class="btn-nav-central" id="central-call" onclick="window.open('tel:919423970985')">📞 Call Principal Now</button>
+        </div>
+    </div>
+
+    <div id="screen-1" class="screen">
+        <div class="floating" style="font-size: 100px; margin-bottom: 10px;">🦄🦋🌈✨</div>
+        <h2 style="color: #6C5CE7; font-family: 'Bubblegum Sans'; font-size: 3rem; text-shadow: 2px 2px white; margin: 10px 0;">Namaste Little Stars!</h2>
+        <div class="card" style="text-align: center; border-color: var(--p-purple);">
+            <p style="font-size: 1.4rem; font-style: italic; color: #FF6B6B;">"Nurturing Nashik's Little Diamonds into Global Leaders."</p>
+            <p>Welcome to Anmol Balmandir—a premium sanctuary where modern academic rigor aligns perfectly with ancient cultural wisdom.</p>
+        </div>
+        <button class="btn-magic" onclick="nav(1, 2)">Start The Journey →</button>
+        <p style="margin-top:20px; color: #888; font-size: 1rem;">(User interaction required for magical chime & music 🎵)</p>
+    </div>
+
+    <div id="screen-2" class="screen">
+        <div class="card">
+            <h2 style="color: #FF6B6B; font-family: 'Bubblegum Sans'; font-size: 2.5rem; text-align: center;">Our Soulful Journey</h2>
+            <p>At <b>Anmol Balmandir</b>, our foundational principle is <b>Rashtra Pratham</b> (Nation First). Character building over business!</p>
+            <ul>
+                <li>🎓 <b>Success Story:</b> Over 500 Alumnis educated till date. Our alumni are now in <b>Govt Medical Colleges</b>, others are <b>IITians</b>, and nationwide influencers.</li>
+                <li>🇮🇳 <b>Service:</b> We proudly provide <b>Free Education & Food</b> to students of low economic status. Qualityroots over quantitative gain.</li>
+                <li>☸️ <b>Spiritual Wisdom:</b> We integrate spiritual knowledge and improvement of habits from early childhood for a Bright Bharat.</li>
+            </ul>
+        </div>
+        <button class="btn-magic" onclick="nav(2, 3)">Enrollment & Careers 🎒</button>
+    </div>
+
+    <div id="screen-3" class="screen">
+        <div class="card" style="border-color: #A8E6CF;">
+            <h3 style="color: #27AE60; font-size: 2rem; font-family: 'Bubblegum Sans'; margin-top: 0;">Student Registration</h3>
+            <input type="text" id="p_name" placeholder="Parent Full Name">
+            <input type="text" id="c_name" placeholder="Child Full Name">
+            <select id="c_class">
+                <option>Play Group</option><option>Nursery</option><option>Jr. KG</option><option>Sr. KG</option>
+            </select>
+            <button class="btn-magic" style="width:100%; margin-top: 10px;" onclick="sendWhatsApp('Student')">Register Child 💌</button>
+        </div>
+        <div class="card" style="border-color: #D1E7DD;">
+            <h3 style="color: #6C5CE7; font-size: 2rem; font-family: 'Bubblegum Sans'; margin-top: 0;">Teacher Career</h3>
+            <input type="text" id="t_name" placeholder="Full Name">
+            <button class="btn-magic" style="width:100%; margin-top: 10px; background: #6C5CE7;" onclick="sendWhatsApp('Teacher')">Join as Mentor 👩‍🏫</button>
+        </div>
+        <button class="btn-magic" onclick="nav(3, 4)" style="background: var(--p-gold); color: #333;">Social Hub 🌍</button>
+    </div>
+
+    <div id="screen-4" class="screen">
+        <h2 style="color: #6C5CE7; font-family: 'Bubblegum Sans'; font-size: 2.8rem;">Our Digital Family</h2>
+        <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+            <a href="https://youtube.com/@anmolpreschoolnashik9104?si=alUxVuFq8Q_bOxpn" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" class="social-logo"></a>
+            <a href="https://www.instagram.com/anmolbalmandir_nashik?igsh=bGM2aWYzc3RlMzhi" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" class="social-logo"></a>
+            <a href="https://maps.app.goo.gl/qNy2h74UvK6uV4xh9?g_st=aw" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" class="social-logo"></a>
+        </div>
+        <div class="card" style="text-align: center;">
+            <p>📍 Near Van Vaibhav, Indira Nagar, Nashik | 📞 9423970985</p>
+        </div>
+        <button class="btn-magic" onclick="nav(4, 5)">Next ✨</button>
+    </div>
+
+    <div id="screen-5" class="screen" style="justify-content: center;">
+        <h1 class="school-name" style="font-size: 4rem;">Dhanyavad! 🙏</h1>
+        <p style="font-size: 1.5rem; font-weight: bold; color: #6C5CE7;">"Towards a Bright Bharat & Viksit Bharat."</p>
+        <div style="font-size: 60px; margin: 30px 0;">🌈🦄✨🙏</div>
+        <button class="btn-magic" onclick="nav(5, 1)" style="background: #6C5CE7;">Restart Adventure</button>
+    </div>
+
+    <audio id="bgMusic" loop></audio>
+    <audio id="chime" src="https://www.soundjay.com/magic/magic-chime-01.mp3"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        let currentS = 1;
+        // User requested high-vibe tracks like Bum Bum Bole / School Chale Hum
+        const playlist = [
+            "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3", 
+            "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", 
+            "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", 
+            "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"
+        ];
+
+        function nav(curr, next) {
+            document.getElementById('chime').play().catch(()=>{});
+            const mp = document.getElementById('bgMusic');
+            mp.src = playlist[(next - 1) % playlist.length];
+            mp.play().catch(() => console.log("Music starts after first click!"));
+
+            // Specific display management (NO BLANK SCREEN & NO MIX-UP)
+            document.querySelectorAll('.screen').forEach(s => {
+                s.style.display = 'none'; // Absolutely remove
+                s.classList.remove('active-now'); // Remove all classes
+            });
+            
+            const nEl = document.getElementById(`screen-${next}`);
+            nEl.style.display = 'flex'; // Bring backtargeted screen
+            nEl.classList.add('active-now'); // Apply pop-in animation
+
+            currentS = next;
+            
+            // UI Button Management (Center Controls)
+            const cBack = document.getElementById('central-back');
+            const cCall = document.getElementById('central-call');
+            
+            cBack.style.display = (next > 1 && next < 5) ? 'block' : 'none';
+            cCall.style.display = (next > 1 && next < 5) ? 'block' : 'none';
+            
+            if(next === 5) confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+        }
+
+        function goBack() { if (currentS > 1) nav(currentS, currentS - 1); }
+        function sendWhatsApp(t) { window.open("https://wa.me/919423970985?text=Namaste!"); }
+
+        window.onload = function() {
+            // First screen is already 'active' by HTML
+        };
+    </script>
+</body>
+</html>
